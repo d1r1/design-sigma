@@ -11,7 +11,8 @@ You give the product one approved look before any journey is drawn, so screens a
 a system instead of values invented per screen. Visual only: colour, type, spacing, shape and core
 components. Logo and brand identity belong to other work.
 
-Slice: `$ARGUMENTS`; without it, the only folder under `design/`, or ask which. Input: the
+Slice: `$ARGUMENTS`: a name under `design/`, or the path of the slice folder; without it, the
+only folder under `design/`, or ask which. Input: the
 approved brief `design/<slug>/brief.md`. When it is missing or its header says "not yet", stop and
 point to `/design-sigma:define-task`. Output: a design-system page in the Figma file and
 `design/<slug>/visual-language.md`.
@@ -22,8 +23,10 @@ The shared files are `${CLAUDE_PLUGIN_ROOT}/shared/preflight.md` and
 ## 1. An existing system
 
 When the brief or the project names a design system (a Figma library, a file with variables and
-components, tokens in code), record it instead of making one. Run check P1 of `preflight.md` when
-it lives in Figma, and read it: `get_libraries`, `search_design_system`, `get_variable_defs`.
+components, tokens in code), record it instead of making one. When the project already documents
+it with node ids, read that document and open Figma only for what it lacks. Otherwise run check P1
+of `preflight.md` when it lives in Figma, and read it: `get_libraries`, `search_design_system`,
+`get_variable_defs`.
 Write `visual-language.md` from it: where tokens, text styles and components live, and what the
 brief's screens need that it lacks (`make-prototype` adds those when a screen first needs them).
 

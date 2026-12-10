@@ -10,7 +10,8 @@ argument-hint: "[slice]"
 You draw one approved brief in Figma. What is shown was decided in the brief: every screen, state
 and key string. You decide the form, inside the visual language.
 
-Slice: `$ARGUMENTS`; without it, the only folder under `design/`, or ask which. Input:
+Slice: `$ARGUMENTS`: a name under `design/`, or the path of the slice folder; without it, the
+only folder under `design/`, or ask which. Input:
 
 - `design/<slug>/brief.md`, approved. When it is missing or its header says "not yet", stop and
   point to `/design-sigma:define-task`.
@@ -27,7 +28,8 @@ P4 of `${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`.
 
 ## 1. Plan the frames
 
-Your page is a new one named `<slice> v<brief version>`, and you are its only writer. List every
+Your page is a new one named `<slice> v<brief version>` (or the name the owner gives), and you are
+its only writer. List every
 frame: screen × state × width, from the brief's Journey and Screens and its widths. Collect what
 the brief cannot fill (a missing value, an unclear state) and ask the owner all of it in one
 message before drawing.
@@ -43,8 +45,8 @@ pattern, and note per screen which reference gave what.
 ## 3. Draw
 
 Draw the main width first, the real state first, then the other states, from the visual
-language's components and styles. A component the system lacks is added to the `Design system`
-page first (as a variant of an existing one when it fits), then used.
+language's components and styles. A component the system lacks follows "Values from the system"
+in `figma-rules.md`.
 
 Done when every frame of the list exists, and the script of `checks.md` (`figma-rules.md`,
 Evidence) lists no fill, stroke or text outside a variable or style.
@@ -54,7 +56,8 @@ Evidence) lists no fill, stroke or text outside a variable or style.
 Wire every step of the journey: the main action and the back or cancel path of each screen, one
 flow per width, with its starting point. Run the reachability walk from `figma-rules.md`.
 
-Done when every frame is reached and has a way on, or the storyboard fallback is reported with its
+Done when every journey frame is reached and every frame has a way on (an off-journey state, such
+as loading or failed, needs only the way on), or the storyboard fallback is reported with its
 error text.
 
 ## 5. Evidence and record
@@ -71,8 +74,8 @@ Save the evidence as `figma-rules.md` says. Write `prototype.md`:
 - what could not be drawn as the brief says, and why;
 - components added to the design system.
 
-Done when every frame has its PNG and text file, and a search finds every key string of the brief
-verbatim in the text files of its screen. Next: `/design-sigma:review prototype <slug>`.
+Done when every frame has its PNG and its entry in `text.json`, and a search finds every key
+string of the brief verbatim in the text of its screen. Next: `/design-sigma:review prototype <slug>`.
 
 ## Fix mode
 
@@ -83,11 +86,15 @@ After step 0, you change your own page instead of starting one. Collect the chan
   `edit-copy` wrote one);
 - the brief's changes since the version `prototype.md` records.
 
-An accepted behavior finding the brief does not yet reflect waits: point the owner to
+- the behavior findings the owner accepted together with a concrete fix: draw them and add each to
+  the brief's Decisions with its finding number.
+
+Any other accepted behavior finding the brief does not yet reflect waits: point the owner to
 `/design-sigma:define-task <slug>`.
 
-Apply the changes, redo steps 4 and 5 for the changed frames, and list in `prototype.md` what
-changed for each finding.
+Apply the changes and list in `prototype.md` what changed for each finding. Then redo the evidence
+by kind: a text-only change needs `text.json` again (one call for all frames); a layout change
+needs the clicks walk and new screenshots of the changed frames.
 
 Done when every collected change is applied or has a written reason, and the checks of steps 3 to
 5 pass again. Show the owner the changed frames. Next: `/design-sigma:review prototype <slug>` for

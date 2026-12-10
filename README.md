@@ -28,7 +28,7 @@ exists.
 | `/design-sigma:define-task` | An idea and whatever is already known | `brief.md`: audience, outcome, non-goals, constraints (with the Figma file to draw in), journey, screens with their states and key strings, data, decisions, acceptance criteria | Waves of at most three decisions; approval of the brief |
 | `/design-sigma:review journey` or `/design-sigma:review prototype` | The brief, or the prototype's evidence and your Figma comments | `review.md`: merged findings, each with evidence, the lenses that raised it, and a behavior, visual or copy tag | Your answer on each finding (a short form such as "accept all but 4 and 12" counts); explicit approval of the prototype |
 | `/design-sigma:visual-language` | The approved brief | Two or three directions on one sample screen, then foundations and core components on a `Design system` page; `visual-language.md`. Run where a design system already exists, it records that one and does not stop | Choosing a direction; approving the look |
-| `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; `evidence/` (a PNG and a text dump per frame, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
+| `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; `evidence/` (a PNG per frame, `text.json` with every frame's text, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
 | `/design-sigma:edit-copy` | A brief, a prototype's text, accepted copy findings, or any list of strings | A table of rewrites, each with its reason, with generic AI phrasing removed; `copy-edits.md` | Approving changes to key strings |
 
 The usual order is `define-task`, `review journey`, `visual-language` (skipped when a design
@@ -39,8 +39,8 @@ new version; visual and wording fixes go to the skill that owns the work (`defin
 journey, `make-prototype` for the prototype). `edit-copy` is a full pass over every string, when
 you want one.
 
-Working files go to `design/<slug>/` in your project. With several slices there, pass the slice
-name: `/design-sigma:review journey shedshare`.
+Working files go to `design/<slug>/` in your project, or to a folder you name. With several
+slices, pass the slice name or folder: `/design-sigma:review journey shedshare`.
 [`examples/shedshare/brief.md`](examples/shedshare/brief.md) is a filled brief for a fictional
 product.
 

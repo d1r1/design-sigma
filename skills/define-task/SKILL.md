@@ -8,20 +8,28 @@ argument-hint: "[the idea, or the slice to revise]"
 # Define the task
 
 You turn what is known about an idea into a brief the owner approves. Every later skill reads the
-brief and nothing else about the product: what it leaves out is not drawn, and what it leaves
-vague is drawn wrong. The brief is your only output.
+brief and the documents it lists under Sources, nothing else about the product: what they leave
+out is not drawn, and what they leave vague is drawn wrong. The brief is your only output.
 
-The owner's input: $ARGUMENTS (when empty, take the idea from the conversation).
+The owner's input: $ARGUMENTS: the idea, or paths to documents that already describe it (when
+empty, take the idea from the conversation).
 
 Work in `design/<slug>/` of the current project, where `<slug>` is a short kebab-case name of the
-slice. The brief is `design/<slug>/brief.md`, written from `${CLAUDE_SKILL_DIR}/brief-form.md`.
-When that brief already exists and is approved, go to "Revise".
+slice, or in the folder the owner names. Say the folder in your last message: every later skill
+takes it as its slice argument. The brief is `brief.md` there, written from
+`${CLAUDE_SKILL_DIR}/brief-form.md`. When that brief already exists and is approved, go to
+"Revise".
 
 ## 1. Read what is known
 
 Read the owner's input, every file or link it points to, and the project's own product documents
 (README, product or design docs, an existing design system, the code's tokens when it has a UI).
 Write each fact you will use into the brief with its source.
+
+When approved documents already describe the slice (a spec, screen cards, a decision log), list
+them under Sources and cite them instead of restating them: per screen, the brief then carries
+the summary lines, the states and the key strings; the Decisions table points to their decisions
+and holds only new ones.
 
 Done when every section of the form has the facts you could find, with sources, and the open
 decisions are listed.
@@ -40,6 +48,9 @@ Ask only what the owner alone can decide, or an ambiguity that would change the 
 A wave holds at most three questions, one per decision. Each question says what is being decided,
 your recommendation with its reason, and the practical trade-off of the alternative. An
 unanswered decision keeps your default, marked **assumption** in the Decisions table.
+
+When step 1 leaves at most three decisions open, skip this wave: write the brief with your
+defaults and ask those questions in the approval message of step 4.
 
 Done when every decision in the table is answered or carries a marked default.
 
@@ -63,10 +74,14 @@ key strings.
 
 ## 4. Owner approval
 
-Show the owner the Summary section in chat. Revise on their answer. Write their approval with its
+Show the owner the Summary section in chat, with each screen's content in one line (what it
+shows, what is cut) and the question the drawing will not ask again: is this enough on each
+screen? Revise on their answer. Write their approval with its
 date and words into the brief header.
 
 Done when the owner has said they approve this version. Next: `/design-sigma:review journey <slug>`.
+The owner may also run that review before approving, to answer the findings and the approval in
+one message.
 
 ## Revise
 

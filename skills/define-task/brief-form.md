@@ -2,6 +2,11 @@
 
 Approved by the owner: <date>, "<their words>" | not yet
 
+## Sources
+
+<Approved documents this brief cites instead of restating (spec, screen cards, decision log), one
+path each. Reviewers read them with the brief. Or "None".>
+
 ## Summary
 
 <One screen the owner reads in a minute: what will be drawn and for whom, the decisions with their
@@ -22,7 +27,7 @@ fear. Source, or **assumption**.>
 
 ## Constraints and resources
 
-- Platform and widths: <e.g. phone 375 first, desktop 1280>
+- Platform and widths: <e.g. phone 375 first, desktop 1280; which states are drawn at which width>
 - Design system: <where it lives, or "none: run visual-language">
 - Figma file: <link to the file to draw in, or "create a new one">
 - Data available: <what the product really knows; what it does not>
@@ -51,6 +56,8 @@ fear. Source, or **assumption**.>
 - **States:** <real, empty, loading, error, not set up: each that can happen, one line each>
 - **Key strings:** "<heading>", "<button>", "<empty state>", "<error>" (final text with the Data
   values; note any part that changes with the data)
+- **Shell:** <navigation and header around the content, when they matter> (optional)
+- **Cut on purpose:** <what this screen deliberately does not show, with the reason>
 
 ## Data
 
@@ -58,6 +65,8 @@ fear. Source, or **assumption**.>
 | --- | --- | --- | --- |
 
 ## Decisions
+
+Upstream decisions: <where they live, or "None">. This brief reopens none of them.
 
 | # | Question | Answer or default | Status |
 | --- | --- | --- | --- |

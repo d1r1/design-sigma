@@ -12,7 +12,7 @@ The rules are `${CLAUDE_PLUGIN_ROOT}/shared/copy-rules.md`; the brief's Voice ad
 wins over them.
 
 Input (`$ARGUMENTS`, or the conversation), any of: a slice's brief (`design/<slug>/brief.md`), the
-`.txt` evidence files of its prototype, the copy findings the owner accepted in its latest
+`evidence/text.json` of its prototype, the copy findings the owner accepted in its latest
 `review.md`, or a plain list of strings. Without a brief, ask the owner for the audience and three
 lines of voice first.
 
