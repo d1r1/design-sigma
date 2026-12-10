@@ -1,0 +1,12 @@
+{
+  "name": "design-sigma",
+  "owner": { "name": "d1r1" },
+  "metadata": { "description": "Design Sigma: skills that take a product idea to an owner-approved Figma prototype." },
+  "plugins": [
+    {
+      "name": "design-sigma",
+      "source": "./",
+      "description": "Idea to owner-approved Figma prototype: define-task, visual-language, make-prototype, review, edit-copy."
+    }
+  ]
+}

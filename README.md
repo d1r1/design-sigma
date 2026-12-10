@@ -1,0 +1,109 @@
+# Design Sigma
+
+Five skills for Claude Code that take a rough product idea to a clickable Figma prototype the owner
+has approved. Before anything is drawn, independent reviewers check the journey. The prototype
+counts as ready only when the owner says so.
+
+The product is the sequence of skills. It needs no tracker, no pull requests and no workflow
+engine. You call each stage yourself, in order, and any stage works on its own once its input
+exists.
+
+## Principles
+
+- **Ask only what the owner alone can decide.** Agents look up the facts they can find. Questions
+  come in short waves, each with a recommendation and its trade-off.
+- **Audience first.** Changing the audience late means redrawing everything.
+- **One source per truth.** The brief decides what is shown, the visual language decides how it
+  looks, and Figma holds the layout. A conflict is resolved upstream first.
+- **Reviewers did not write the work and change nothing.** Several reviewers read the same work
+  in parallel, each through its own lens, and one summary brings their findings together. Fixes
+  go back to the skill that made the work.
+- **A behavior change returns to the owner. A visual fix does not reopen the brief.**
+- **Nothing is ready until the owner approves it.** A clean review does not count as approval.
+
+## The skills
+
+| Skill | Takes | Returns | Stops for you |
+| --- | --- | --- | --- |
+| `/design-sigma:define-task` | An idea and whatever is already known | `brief.md`: audience, outcome, non-goals, constraints (with the Figma file to draw in), journey, screens with their states and key strings, data, decisions, acceptance criteria | Waves of at most three decisions; approval of the brief |
+| `/design-sigma:review journey` or `/design-sigma:review prototype` | The brief, or the prototype's evidence and your Figma comments | `review.md`: merged findings, each with evidence, the lenses that raised it, and a behavior, visual or copy tag | Your answer on each finding (a short form such as "accept all but 4 and 12" counts); explicit approval of the prototype |
+| `/design-sigma:visual-language` | The approved brief | Two or three directions on one sample screen, then foundations and core components on a `Design system` page; `visual-language.md`. Run where a design system already exists, it records that one and does not stop | Choosing a direction; approving the look |
+| `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; `evidence/` (a PNG and a text dump per frame, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
+| `/design-sigma:edit-copy` | A brief, a prototype's text, accepted copy findings, or any list of strings | A table of rewrites, each with its reason, with generic AI phrasing removed; `copy-edits.md` | Approving changes to key strings |
+
+The usual order is `define-task`, `review journey`, `visual-language` (skipped when a design
+system exists), `make-prototype` and `review prototype`: the journey is fixed before a system is
+built for it. Each skill ends by naming the next command. A review sends accepted findings back to
+the skill that made the work: behavior changes go through `define-task` and you approve the brief's
+new version; visual and wording fixes go to the skill that owns the work (`define-task` for the
+journey, `make-prototype` for the prototype). `edit-copy` is a full pass over every string, when
+you want one.
+
+Working files go to `design/<slug>/` in your project. With several slices there, pass the slice
+name: `/design-sigma:review journey shedshare`.
+[`examples/shedshare/brief.md`](examples/shedshare/brief.md) is a filled brief for a fictional
+product.
+
+## Install
+
+You need Claude Code. The full path also needs two MCP servers: Figma MCP and Mobbin MCP.
+
+1. **Figma MCP and its skills:**
+
+   ```sh
+   claude plugin install figma@claude-plugins-official
+   ```
+
+   Restart Claude Code, run `/mcp`, choose `figma`, then **Authenticate**, and allow access in the
+   browser. Writing to the canvas (`use_figma`) needs a Full seat on a Professional, Education,
+   Organization or Enterprise plan, plus edit access to the file. Source: [Figma remote server
+   installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation),
+   [write to canvas](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas).
+
+2. **Mobbin MCP**, used for reference search:
+
+   ```sh
+   claude plugin marketplace add mobbin/skills
+   claude plugin install mobbin@mobbin
+   ```
+
+   Run `/mcp`, choose `mobbin`, then **Authenticate**, and sign in to Mobbin in the browser.
+   Search needs a Pro, Team or Enterprise plan. The kit only searches Mobbin and never saves,
+   collects or comments. Source: [Mobbin MCP for Claude Code](https://docs.mobbin.com/mcp/clients/claude-code-cli).
+
+3. **Design Sigma:**
+
+   ```sh
+   claude plugin marketplace add d1r1/design-sigma
+   claude plugin install design-sigma@design-sigma
+   ```
+
+   To try a local checkout without installing it, run `claude --plugin-dir ./design-sigma`.
+   Source: [Claude Code plugins](https://code.claude.com/docs/en/plugins/publish).
+
+4. **Optional: Codex CLI.** If `codex` is on your PATH, `review` adds one reviewer from a
+   different model family, running in Codex's read-only sandbox. Without it, every reviewer runs
+   in Claude.
+
+Each skill that uses Figma, Mobbin or Codex runs a short preflight first
+([`shared/preflight.md`](shared/preflight.md)).
+When access is missing, it stops with the exact command or setting that fixes it.
+
+## Recommended setup
+
+A recommendation, not a requirement. So far only `review journey` has run end to end with it:
+
+| Stage | Model |
+| --- | --- |
+| `define-task` | Claude Fable 5.2, high effort |
+| `visual-language`, `make-prototype` | Claude Opus 5.5, high effort |
+| `review` | Claude reviewers plus one Codex reviewer (tested with Codex CLI 0.170) |
+
+What matters most is that the reviewers are independent: a fresh context and, when available, a
+different model family. The exact model names matter less.
+
+## Safety
+
+The kit writes only to the Figma file the brief names (it asks when the brief names none), only on
+pages it creates and on the design-system page, and it never changes sharing or members. It reads Mobbin and never writes to your account.
+Reviewers have read-only file tools.
