@@ -1,0 +1,68 @@
+# <Product>: <slice> (brief v<N>)
+
+Approved by the owner: <date>, "<their words>" | not yet
+
+## Summary
+
+<One screen the owner reads in a minute: what will be drawn and for whom, the decisions with their
+defaults, what is left out.>
+
+## Audience and moment
+
+<One person: who they are, their device, where they come from, what they want right now, what they
+fear. Source, or **assumption**.>
+
+## Outcome
+
+<What the person achieves by the end of the journey, and what on screen shows they did.>
+
+## Non-goals
+
+- <What this slice does not draw or solve.>
+
+## Constraints and resources
+
+- Platform and widths: <e.g. phone 375 first, desktop 1280>
+- Design system: <where it lives, or "none: run visual-language">
+- Figma file: <link to the file to draw in, or "create a new one">
+- Data available: <what the product really knows; what it does not>
+- Other: <deadline, legal, brand>
+
+## References
+
+- <A product, screen or flow>: <the pattern to learn from: structure, not look>
+
+## Voice
+
+<Three to five lines: how the product speaks, words it uses, words it avoids.>
+
+## Journey
+
+| Step | The person does | Screen | State |
+| --- | --- | --- | --- |
+
+## Screens
+
+### <Screen name>
+
+- **Question it answers:** <one sentence the person would say>
+- **The one thing:** <the element read first>
+- **Main action:** <the one primary action>
+- **States:** <real, empty, loading, error, not set up: each that can happen, one line each>
+- **Key strings:** "<heading>", "<button>", "<empty state>", "<error>" (final text with the Data
+  values; note any part that changes with the data)
+
+## Data
+
+| Value | Where it shows | Source | Real or Example |
+| --- | --- | --- | --- |
+
+## Decisions
+
+| # | Question | Answer or default | Status |
+| --- | --- | --- | --- |
+| D1 | <...> | <...> | answered <date> / **assumption** |
+
+## Acceptance criteria
+
+- <What a person sees, on which screen, in which state.>

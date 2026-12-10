@@ -1,0 +1,53 @@
+# Figma rules
+
+Read before the first write to Figma. They hold for every skill that writes there.
+
+## Before writing
+
+- **Session.** Call `create_session` with the file key before any other file tool, and reuse its
+  session id for the rest of the task.
+- **The `figma-use` skill** (from the official Figma plugin) is loaded before every `use_figma`
+  call. Follow it; it carries the Plugin API details these rules leave out.
+- **The file.** Draw in the Figma file the brief names under Constraints. When the brief says to
+  create one, use the file `visual-language.md` or `prototype.md` already records, or create it.
+  When the brief names none, ask the owner which file to edit. Record the link in your output
+  note, and say the file and your page in one line before the first write.
+
+## While writing
+
+- **One writer per page.** Create your own page, record its id, and reach every node from that id
+  with `figma.getNodeByIdAsync`. Treat `figma.currentPage` and whatever page is open as unknown.
+- **Your nodes only.** Change and delete only nodes you created in this task. The design-system
+  page is the one shared place, and only the skills that say so add to it. Sharing, members and
+  comments stay read-only.
+- **Values from the system.** Every colour, text style, spacing step, radius and component comes
+  from the visual language (`visual-language.md`) or the project's existing system. When a screen
+  needs something new, add it to the design-system page once and use it everywhere: one value for
+  all screens.
+- **Text verbatim.** Key strings are copied from the brief character for character. A string you
+  would change, and any string you write yourself, goes into the proposals list.
+
+## Clicks
+
+- Set clicks with `setReactionsAsync` on the layer the user would tap: `ON_CLICK` with a `NODE`
+  action and `navigation: 'NAVIGATE'` to the destination frame. Prefer a plain layer or a frame
+  child: on an instance, `setReactionsAsync` replaces the component's own reactions.
+- A frame never links to itself (Figma rejects it). Set `flowStartingPoints` on the page, one per
+  flow.
+- After wiring, walk the reactions from each starting point in a script and list the frames nobody
+  reaches and the frames with no way on. Both lists empty is the target.
+- On `no such property ... on FRAME node`, follow "Missing property" in `preflight.md`.
+
+## Evidence
+
+Reviewers judge from these files alone. Save into the task's `evidence/` folder:
+
+- `<frame>.png` per frame: a screenshot (`get_screenshot`; when it returns an asset URL, download
+  that URL to the file);
+- `<frame>.txt` per frame: the characters of every text node in reading order, one per line, read
+  from Figma with `use_figma`, never typed;
+- `checks.md` for the page: the output of one script, pasted as returned: every node whose fill,
+  stroke or text is bound to no variable or style; the smallest text size; the smallest node that
+  carries a click; the frames nobody reaches and the frames with no way on.
+
+`<frame>` is the frame name in lowercase with spaces as hyphens.
