@@ -1,6 +1,6 @@
 # Design Sigma
 
-Five skills for Claude Code that take a rough product idea to a clickable Figma prototype the owner
+Six skills for Claude Code that take a rough product idea to a clickable Figma prototype the owner
 has approved. Before anything is drawn, independent reviewers check the journey. The prototype
 counts as ready only when the owner says so.
 
@@ -46,34 +46,23 @@ Not sure what comes next? Type `/design-sigma:ask`.
 [`examples/shedshare/brief.md`](examples/shedshare/brief.md) is a filled brief for a fictional
 product.
 
-## Install
+## Install and setup
 
-You need Claude Code. The full path also needs two MCP servers: Figma MCP and Mobbin MCP.
+### What you need
 
-1. **Figma MCP and its skills:**
+| Need | For | Without it |
+| --- | --- | --- |
+| [Claude Code](https://code.claude.com/docs/en/setup) | every skill | nothing runs |
+| A Figma account with a Full seat on a Professional, Education, Organization or Enterprise plan, and edit access to the file you draw in | `visual-language`, `make-prototype`, `review prototype` | you can still write and review the brief |
+| A Mobbin Pro, Team or Enterprise plan | references from shipped products in `visual-language` and `make-prototype` | those two skills stop at their preflight and ask you to connect it |
+| Optional: Codex CLI, signed in | one reviewer from a different model family | every reviewer runs in Claude |
 
-   ```sh
-   claude plugin install figma@claude-plugins-official
-   ```
+`define-task` and `review journey` need only Claude Code, so you can start there and connect Figma
+and Mobbin when the brief is approved.
 
-   Restart Claude Code, run `/mcp`, choose `figma`, then **Authenticate**, and allow access in the
-   browser. Writing to the canvas (`use_figma`) needs a Full seat on a Professional, Education,
-   Organization or Enterprise plan, plus edit access to the file. Source: [Figma remote server
-   installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation),
-   [write to canvas](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas).
+### Steps
 
-2. **Mobbin MCP**, used for reference search:
-
-   ```sh
-   claude plugin marketplace add mobbin/skills
-   claude plugin install mobbin@mobbin
-   ```
-
-   Run `/mcp`, choose `mobbin`, then **Authenticate**, and sign in to Mobbin in the browser.
-   Search needs a Pro, Team or Enterprise plan. The kit only searches Mobbin and never saves,
-   collects or comments. Source: [Mobbin MCP for Claude Code](https://docs.mobbin.com/mcp/clients/claude-code-cli).
-
-3. **Design Sigma:**
+1. **Design Sigma:**
 
    ```sh
    claude plugin marketplace add d1r1/design-sigma
@@ -83,13 +72,49 @@ You need Claude Code. The full path also needs two MCP servers: Figma MCP and Mo
    To try a local checkout without installing it, run `claude --plugin-dir ./design-sigma`.
    Source: [Claude Code plugins](https://code.claude.com/docs/en/plugins/publish).
 
-4. **Optional: Codex CLI.** If `codex` is on your PATH, `review` adds one reviewer from a
-   different model family, running in Codex's read-only sandbox. Without it, every reviewer runs
-   in Claude.
+2. **Figma MCP and its skills:**
+
+   ```sh
+   claude plugin install figma@claude-plugins-official
+   ```
+
+   Restart Claude Code, run `/mcp`, choose `figma`, then **Authenticate**, and allow access in the
+   browser. Source: [Figma remote server
+   installation](https://developers.figma.com/docs/figma-mcp-server/remote-server-installation),
+   [write to canvas](https://developers.figma.com/docs/figma-mcp-server/write-to-canvas).
+
+3. **Mobbin MCP:**
+
+   ```sh
+   claude plugin marketplace add mobbin/skills
+   claude plugin install mobbin@mobbin
+   ```
+
+   Run `/mcp`, choose `mobbin`, then **Authenticate**, and sign in to Mobbin in the browser. The
+   kit only searches Mobbin and never saves, collects or comments. Source: [Mobbin MCP for Claude
+   Code](https://docs.mobbin.com/mcp/clients/claude-code-cli).
+
+4. **Optional: Codex CLI.**
+
+   ```sh
+   npm install -g @openai/codex
+   ```
+
+   Run `codex` once and sign in. When `codex` is on your PATH, `review` adds it as one more
+   reviewer, running in Codex's read-only sandbox. Source: [Codex
+   CLI](https://github.com/openai/codex).
+
+### Check it works
+
+Restart Claude Code, then:
+
+- `/mcp` lists `figma` and `mobbin` as connected;
+- `/design-sigma:ask` answers with the main flow;
+- `/design-sigma:define-task <your idea>` starts the first brief.
 
 Each skill that uses Figma, Mobbin or Codex runs a short preflight first
-([`shared/preflight.md`](shared/preflight.md)).
-When access is missing, it stops with the exact command or setting that fixes it.
+([`shared/preflight.md`](shared/preflight.md)). When access is missing, it stops with the exact
+command or setting that fixes it.
 
 ## Recommended setup
 
