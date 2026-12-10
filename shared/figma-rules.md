@@ -28,6 +28,11 @@ Read before the first write to Figma. They hold for every skill that writes ther
 - **Text verbatim.** Key strings are copied from the brief character for character. A string you
   would change, and any string you write yourself, goes into the proposals list.
 
+- **Frames you create for layout** get `fills = []` and `clipsContent = false`, so they add no
+  colour and cut nothing. To change the layout of an instance, wrap it in your own frame; the
+  inside of an instance keeps the component's structure.
+- **Look before you shoot.** After a change, screenshot one changed frame per kind and look at it
+  before taking screenshots of all of them.
 - **Reuse the project's drawing helpers** (a builder script, helper functions) when it has them.
 
 ## Clicks
@@ -35,6 +40,8 @@ Read before the first write to Figma. They hold for every skill that writes ther
 - Set clicks with `setReactionsAsync` on the layer the user would tap: `ON_CLICK` with a `NODE`
   action and `navigation: 'NAVIGATE'` to the destination frame. Prefer a plain layer or a frame
   child: on an instance, `setReactionsAsync` replaces the component's own reactions.
+- A click area you add on top of a control (a hotspot) has `opacity = 0`, so the control under it
+  stays visible.
 - A frame never links to itself (Figma rejects it). Set `flowStartingPoints` on the page, one per
   flow.
 - After wiring, walk the reactions from each starting point in a script and list the frames nobody
@@ -52,6 +59,8 @@ Reviewers judge from these files alone. Save into the task's `evidence/` folder:
   typed;
 - `checks.md` for the page: the output of one script, pasted as returned: every node whose fill,
   stroke or text is bound to no variable or style; the smallest text size; the smallest node that
-  carries a click; the frames nobody reaches and the frames with no way on.
+  carries a click; every node that carries a click and shows a visible fill (opacity above 0 and a
+  visible paint), which may cover a control; the frames nobody reaches and the frames with no way
+  on.
 
 `<frame>` is the frame name in lowercase with spaces as hyphens.

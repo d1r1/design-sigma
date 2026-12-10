@@ -39,8 +39,9 @@ no frame waits on an answer.
 
 ## 2. References
 
-For each screen the brief's References do not cover, search Mobbin for the pattern. Take the
-pattern, and note per screen which reference gave what.
+For each screen the brief's References do not cover, find references as
+`${CLAUDE_PLUGIN_ROOT}/shared/references.md` says. Take the pattern, and note per screen which
+reference gave what.
 
 ## 3. Draw
 

@@ -14,8 +14,8 @@ the work; fixes go back to the skill that made it.
 Arguments: `$ARGUMENTS`. The first word is the target: `journey` (the brief, before drawing) or
 `prototype` (the Figma work, after it); ask when it is neither. The second is the slice: a name
 under `design/`, or the path of the slice folder; without it, the only folder under `design/`, or
-ask which. `journey` runs on an approved brief or on a draft; on a draft, ask for the brief's
-approval in the same message as the reactions (step 4).
+ask which. `journey` runs on an approved brief or on a draft; on a draft, the brief's approval is
+asked as its own question after the reactions are applied.
 
 The round folder is `design/<slug>/reviews/<target>-r<N>/`, where `<N>` is one more than the
 number of earlier rounds of this target.
@@ -27,7 +27,7 @@ Run the preflight checks (`${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`), then cop
 
 | Target | Preflight | Files | When one is missing, stop and point to |
 | --- | --- | --- | --- |
-| `journey` | P5 | `brief.md` and every document under its Sources; `visual-language.md` when it exists | `/design-sigma:define-task` |
+| `journey` | P5 | `brief.md`; from each document under its Sources, only the sections the brief cites (the whole document when it cites no section); `visual-language.md` when it exists | `/design-sigma:define-task` |
 | `prototype` | P1, P5 | the same, plus `prototype.md` and the `evidence/` folder | `/design-sigma:make-prototype` |
 
 For `prototype`, give the owner the prototype links from `prototype.md` now, so they walk it and
@@ -107,7 +107,8 @@ findings.
 
 The prototype is ready for implementation only when the owner says they approve this version:
 write their words and the date into the `prototype.md` header. A clean review is the moment to
-ask, and only their answer is the approval.
+ask, and only their answer is the approval. Ask it as its own question, apart from the reactions:
+"accept the fixes" is not "approve the prototype".
 
 Two rounds per target at most. What still fails in round 2 is listed for the owner to decide as it
 is; a third round runs only when they ask for one.
