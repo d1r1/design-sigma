@@ -23,9 +23,12 @@ Read before the first write to Figma. They hold for every skill that writes ther
 - **Values from the system.** Every colour, text style, spacing step, radius and component comes
   from the visual language (`visual-language.md`) or the project's existing system. When a screen
   needs something new, add it to the design-system page once and use it everywhere: one value for
-  all screens.
+  all screens. When that page has another owner, build the piece once as a local component on
+  your own page and list it in your output note under "Components to add to the system".
 - **Text verbatim.** Key strings are copied from the brief character for character. A string you
   would change, and any string you write yourself, goes into the proposals list.
+
+- **Reuse the project's drawing helpers** (a builder script, helper functions) when it has them.
 
 ## Clicks
 
@@ -42,10 +45,11 @@ Read before the first write to Figma. They hold for every skill that writes ther
 
 Reviewers judge from these files alone. Save into the task's `evidence/` folder:
 
-- `<frame>.png` per frame: a screenshot (`get_screenshot`; when it returns an asset URL, download
-  that URL to the file);
-- `<frame>.txt` per frame: the characters of every text node in reading order, one per line, read
-  from Figma with `use_figma`, never typed;
+- `<frame>.png` per frame: a screenshot (`get_screenshot`). When it returns an asset URL, download
+  it in the same turn: the URL expires;
+- `text.json` for the page: one `use_figma` call returns, per frame name, the characters of every
+  text node in reading order. Save the returned JSON unchanged; the text is read from Figma, never
+  typed;
 - `checks.md` for the page: the output of one script, pasted as returned: every node whose fill,
   stroke or text is bound to no variable or style; the smallest text size; the smallest node that
   carries a click; the frames nobody reaches and the frames with no way on.

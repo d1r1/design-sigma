@@ -12,8 +12,10 @@ their findings into one summary the owner answers item by item. You and the revi
 the work; fixes go back to the skill that made it.
 
 Arguments: `$ARGUMENTS`. The first word is the target: `journey` (the brief, before drawing) or
-`prototype` (the Figma work, after it); ask when it is neither. The second is the slice `<slug>`;
-without it, use the only folder under `design/`, or ask which.
+`prototype` (the Figma work, after it); ask when it is neither. The second is the slice: a name
+under `design/`, or the path of the slice folder; without it, the only folder under `design/`, or
+ask which. `journey` runs on an approved brief or on a draft; on a draft, ask for the brief's
+approval in the same message as the reactions (step 4).
 
 The round folder is `design/<slug>/reviews/<target>-r<N>/`, where `<N>` is one more than the
 number of earlier rounds of this target.
@@ -25,8 +27,8 @@ Run the preflight checks (`${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`), then cop
 
 | Target | Preflight | Files | When one is missing, stop and point to |
 | --- | --- | --- | --- |
-| `journey` | P5 | `brief.md`; `visual-language.md` when it exists | `/design-sigma:define-task` |
-| `prototype` | P1, P5 | `brief.md`, `prototype.md`, the `evidence/` folder | `/design-sigma:make-prototype` |
+| `journey` | P5 | `brief.md` and every document under its Sources; `visual-language.md` when it exists | `/design-sigma:define-task` |
+| `prototype` | P1, P5 | the same, plus `prototype.md` and the `evidence/` folder | `/design-sigma:make-prototype` |
 
 For `prototype`, give the owner the prototype links from `prototype.md` now, so they walk it and
 leave Figma comments while the reviewers work.
@@ -39,9 +41,11 @@ leave Figma comments while the reviewers work.
 | `prototype` | the same four, and `design-system` |
 
 In one message, start one `design-sigma:reviewer` agent per lens. Its prompt is absolute paths and
-the target, nothing more, which keeps it independent: the lens file, the input folder, and
-"target: journey" or "target: prototype". The `copy` reviewer also gets
-`${CLAUDE_PLUGIN_ROOT}/shared/copy-rules.md`.
+the target, nothing more, which keeps it independent: the lens file, every file of the input
+folder by name, and "target: journey" or "target: prototype". The `copy` reviewer also gets
+`${CLAUDE_PLUGIN_ROOT}/shared/copy-rules.md`. When that agent type is not available (the kit is
+read rather than installed), use a general agent and put the text of
+`${CLAUDE_PLUGIN_ROOT}/agents/reviewer.md` at the top of its prompt.
 
 When Codex CLI is present (P5), start one more reviewer in the same message, with Bash in the
 background: a different model family, through the two lenses that find the most. The images come
@@ -94,7 +98,9 @@ findings.
 
 | Accepted | Next |
 | --- | --- |
-| behavior | `/design-sigma:define-task <slug>`: the brief changes and the owner approves its new version before anything is drawn |
+| behavior, accepted with its concrete fix (`prototype`) | `/design-sigma:make-prototype <slug>`: fix mode draws it and records it in the brief's Decisions |
+| behavior, any other | `/design-sigma:define-task <slug>`: the brief changes and the owner approves its new version before anything is drawn |
+| the owner asks for new content after seeing the work | `/design-sigma:define-task <slug>`: a new brief version; say whether the slice should split. A prototype that stops here gets the header "Ended without approval: scope grew, <date>" |
 | visual | `/design-sigma:make-prototype <slug>`, which works in fix mode |
 | copy | the skill that owns the work, which applies the accepted rewrites itself: `journey` → `/design-sigma:define-task <slug>`, `prototype` → `/design-sigma:make-prototype <slug>` |
 | nothing | `journey`, on the owner's word that drawing starts: `/design-sigma:visual-language <slug>` when the brief names no design system, otherwise `/design-sigma:make-prototype <slug>`. `prototype`: ask the owner whether they approve this version |
