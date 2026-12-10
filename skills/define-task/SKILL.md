@@ -76,12 +76,13 @@ key strings.
 
 Show the owner the Summary section in chat, with each screen's content in one line (what it
 shows, what is cut) and the question the drawing will not ask again: is this enough on each
-screen? Revise on their answer. Write their approval with its
-date and words into the brief header.
+screen? Revise on their answer. When the owner adds or changes something and approves in the
+same answer ("add X, then it's approved"), apply the change, raise the version, and record the
+approval for that version. Write their approval with its date and words into the brief header.
 
 Done when the owner has said they approve this version. Next: `/design-sigma:review journey <slug>`.
-The owner may also run that review before approving, to answer the findings and the approval in
-one message.
+The owner may also run that review before approving; the approval is then asked as its own
+question once the accepted findings are in the brief.
 
 ## Revise
 

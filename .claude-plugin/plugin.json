@@ -1,7 +1,7 @@
 {
   "name": "design-sigma",
   "displayName": "Design Sigma",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "User-invoked skills that turn a rough product idea into an owner-approved, clickable Figma prototype.",
   "keywords": [
     "design",
@@ -13,5 +13,6 @@
   ],
   "author": {
     "name": "d1r1"
-  }
+  },
+  "license": "MIT"
 }

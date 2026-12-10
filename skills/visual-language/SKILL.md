@@ -39,8 +39,8 @@ Read `figma-rules.md`, then run checks P1 to P4 of `preflight.md`.
 
 ## 3. Directions
 
-Search Mobbin for the brief's audience and its most important screen (`search_screens`,
-`search_flows`). Pick six to nine screens that fit the audience and the moment. Group them into two
+Find references for the brief's audience and its most important screen as
+`${CLAUDE_PLUGIN_ROOT}/shared/references.md` says. Pick six to nine screens that fit the audience and the moment. Group them into two
 or three **directions**, each one line of idea plus what it takes from which reference: a pattern,
 a density, a type contrast (structure, not a product's look).
 

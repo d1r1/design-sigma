@@ -30,6 +30,7 @@ exists.
 | `/design-sigma:visual-language` | The approved brief | Two or three directions on one sample screen, then foundations and core components on a `Design system` page; `visual-language.md`. Run where a design system already exists, it records that one and does not stop | Choosing a direction; approving the look |
 | `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; `evidence/` (a PNG per frame, `text.json` with every frame's text, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
 | `/design-sigma:edit-copy` | A brief, a prototype's text, accepted copy findings, or any list of strings | A table of rewrites, each with its reason, with generic AI phrasing removed; `copy-edits.md` | Approving changes to key strings |
+| `/design-sigma:ask` | Your situation | Which skill to type next and why: the main flow, its branches, and what to do when something changes midway | Nothing: it only answers |
 
 The usual order is `define-task`, `review journey`, `visual-language` (skipped when a design
 system exists), `make-prototype` and `review prototype`: the journey is fixed before a system is
@@ -41,6 +42,7 @@ you want one.
 
 Working files go to `design/<slug>/` in your project, or to a folder you name. With several
 slices, pass the slice name or folder: `/design-sigma:review journey shedshare`.
+Not sure what comes next? Type `/design-sigma:ask`.
 [`examples/shedshare/brief.md`](examples/shedshare/brief.md) is a filled brief for a fictional
 product.
 
@@ -91,7 +93,7 @@ When access is missing, it stops with the exact command or setting that fixes it
 
 ## Recommended setup
 
-A recommendation, not a requirement. So far only `review journey` has run end to end with it:
+A recommendation, not a requirement; the trials below did not compare models:
 
 | Stage | Model |
 | --- | --- |
@@ -101,6 +103,20 @@ A recommendation, not a requirement. So far only `review journey` has run end to
 
 What matters most is that the reviewers are independent: a fresh context and, when available, a
 different model family. The exact model names matter less.
+
+## Status
+
+Version 0.1.2. Two trials on a real product dashboard, each about one hour, ran `define-task`,
+`review journey`, `visual-language` on an existing design system, `make-prototype` with clickable
+frames, `review prototype` and the fix mode. Both briefs were approved; the first prototype was
+approved after its fixes.
+
+- Verified: briefs that cite their sources instead of restating them; the "is this enough on each
+  screen?" question catching scope wishes before drawing; reviewers given the sources (noise fell
+  from about 70% of findings to 16 to 24%); clicks set through Figma MCP; local components when
+  the design-system page belongs to someone else.
+- Not yet tried on real work: `visual-language` building a system from scratch, `ask`, `edit-copy` on its
+  own, and the reference search in `shared/references.md`.
 
 ## Safety
 
