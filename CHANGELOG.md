@@ -1,5 +1,11 @@
 # Release notes
 
+## 0.1.5
+
+- **`audit-figma`: a stated limit.** A first run on a real file showed that one capture call
+  holds about 15 nodes, because the Figma MCP returns at most 64,000 bytes. The skill and the
+  README now say that it audits a named handful of nodes and must not call a page audited.
+
 ## 0.1.4
 
 - **Entry gates.** Every skill except `ask` starts by checking its input. When something is missing it does no
