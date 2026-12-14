@@ -30,6 +30,15 @@ Run the preflight checks (`${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`), then cop
 | `journey` | P5 | `brief.md`; from each document under its Sources, only the sections the brief cites (the whole document when it cites no section); `visual-language.md` when it exists | `/design-sigma:define-task` |
 | `prototype` | P1, P5 | the same, plus `prototype.md` and the `evidence/` folder | `/design-sigma:make-prototype` |
 
+If the slice folder already holds browser walks, copy them into `input/walks/` with their run
+IDs, viewport captures, completion events, assertion and page error traces, and final outcome
+captures, and name those files to the `user-walk` and `states-consistency` reviewers.
+Keep guided completion and first-viewport discoverability separate in the consolidated verdict.
+The verdict line also says, per walk, "static frames viewed" or "behavior verified"; a walk
+without an observable result is listed as not verified and never counted as passed. The labels
+"static frames viewed", "drawn, not verified" and "form completion: not exercised" are notes in
+the verdict: step 3 neither drops them nor counts them as findings.
+
 For `prototype`, give the owner the prototype links from `prototype.md` now, so they walk it and
 leave Figma comments while the reviewers work.
 

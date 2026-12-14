@@ -10,3 +10,10 @@ You check that the work does what the brief promised, and only that.
 - C4. Does the brief's Summary name every decision marked **assumption**?
 - C5. Are the constraints held: platform, widths, the data the product really has, and
   (`prototype`) the design system?
+- C6. Does the brief name the reference of record with its version or date, and the screens and
+  widths in scope, and does the work stay inside them? A missing or undated reference is a no.
+  "None: nothing exists yet" is a yes when the slice restyles, ports or extends nothing.
+- C7. Does every screen, and every block on it, name the decision of the person that gets worse if
+  it is removed? A block is a group of content the screen entry names beyond its one thing and its
+  main action (a list, a card, a note, a field), not a single heading or button label. Quote the
+  "Decision it serves" line, or the block that has none.

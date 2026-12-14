@@ -43,6 +43,8 @@ pass the slice name to each command.
 
 ## Standalone
 
+- **`/design-sigma:audit-figma`**: an audit of an existing Figma file for design system drift, with
+  reviewed repairs on an approved copy. It is outside the flow above.
 - **`/design-sigma:edit-copy`**: a full pass over every string against the kit's copy rules. Single
   wording fixes from a review do not need it.
 

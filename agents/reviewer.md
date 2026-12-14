@@ -26,6 +26,7 @@ when any check is no.
 ```
 Lens: <name>    Target: <journey | prototype>    Verdict: pass | fail
 Blind read: <only when the lens asks for it>
+Walk: <static frames viewed | behavior verified | not verified, one per walk; only when the lens asks for it>
 
 | Check | Yes/No | Evidence |
 

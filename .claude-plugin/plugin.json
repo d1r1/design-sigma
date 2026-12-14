@@ -1,8 +1,8 @@
 {
   "name": "design-sigma",
   "displayName": "Design Sigma",
-  "version": "0.1.2",
-  "description": "User-invoked skills that turn a rough product idea into an owner-approved, clickable Figma prototype.",
+  "version": "0.1.3",
+  "description": "Skills that turn a rough product idea into an owner-approved, clickable Figma prototype.",
   "keywords": [
     "design",
     "figma",

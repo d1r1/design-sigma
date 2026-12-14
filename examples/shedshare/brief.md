@@ -30,10 +30,12 @@ Maya has a confirmed booking for a drill on Saturday and sees the pickup address
 ## Constraints and resources
 
 - Platform and widths: phone, 375 px.
+- Screens and widths in scope: the five screens below at 375 px; tablet and desktop: out.
+- Reference of record: None: nothing exists yet.
 - Design system: none: run visual-language.
 - Figma file: create a new one.
 - Data available: tools listed by neighbours (name, photo, distance, free days, pickup address and
-  time, a short condition note); no reviews.
+  time, give-back time, the owner's first name, a short condition note); no reviews.
 - Other: none.
 
 ## References
@@ -62,46 +64,69 @@ Plain, friendly, neighbour to neighbour. Say "borrow", "pick up", "give back". N
 
 - **Question it answers:** "Is there a drill near me?" (the search field stays on top)
 - **The one thing:** the nearest tool with its distance.
-- **Main action:** open a tool.
-- **States:** real (3 drills); empty ("No drills nearby yet", with "Try another tool");
-  loading; error ("No connection. Your search is saved", with "Search again").
-- **Key strings:** "Drills near you", "No drills nearby yet", "Try another tool", "Search again"
+- **Decision it serves:** which drill to look at; without it Maya cannot tell what is near. The
+  search field: which tool to look for; without it she cannot change her mind.
+- **Main action:** open a tool (leads to Tool).
+- **States:** real (3 drills); empty ("No drills nearby yet", with "Try another tool", which puts
+  the cursor in the search field); loading ("Looking for drills near you…"); error ("No connection. Your
+  search is saved", with "Search again", which runs the same search on this screen).
+- **Form:** the search field, at least one character; Enter does nothing while it is empty;
+  Enter runs the search on this screen and sends the typed text.
+- **Key strings:** "Drills near you", "Looking for drills near you…", "No drills nearby yet", "Try another tool", "Search again"
 
 ### Tool
 
 - **Question it answers:** "Is this one good and free when I need it?"
 - **The one thing:** the free days this week.
-- **Main action:** "Borrow this drill".
+- **Decision it serves:** whether this drill is worth borrowing; without it she picks by distance
+  alone. The condition note: whether it will do the job; without it she fears a broken tool.
+- **Main action:** "Borrow this drill" (leads to Pick a day); back returns to Search results.
 - **States:** real, with the owner's condition note; not free this week ("Busy until 24 January",
-  with "See other drills nearby").
+  with "See other drills nearby", which leads to Search results for drills).
 - **Key strings:** "Borrow this drill", "Free this week", "Busy until 24 January", "See other drills nearby"
 
 ### Pick a day
 
 - **Question it answers:** "Can I have it on Saturday?"
 - **The one thing:** the free days.
-- **Main action:** "Choose Saturday" (the label names the picked day).
+- **Decision it serves:** which day to take; without it she cannot match the drill to her Saturday.
+- **Main action:** "Choose Saturday" (the label names the picked day; leads to Confirm); back
+  returns to Tool.
 - **States:** real; no free days ("No free days in the next two weeks", with "See other drills
-  nearby").
+  nearby", which leads to Search results for drills).
+- **Form:** one required pick, a free day within two weeks; busy days cannot be picked; the
+  button is off and reads "Choose a day" until a day is picked; sends the picked day.
 - **Key strings:** "Pick a day", "Choose Saturday" (the day changes with the pick)
 
 ### Confirm
 
 - **Question it answers:** "What exactly am I agreeing to?"
 - **The one thing:** day, pickup place, give-back day.
-- **Main action:** "Borrow for Saturday" (the label names the picked day); back returns to Pick a
-  day.
-- **States:** real; error ("This day was just taken. Pick another one").
-- **Key strings:** "Borrow for Saturday", "Pick up at 12 Elm Street, Saturday 10:00", "Give back by
+- **Decision it serves:** whether to commit; without it she agrees to a pickup she has not seen.
+- **Main action:** "Borrow for Saturday" (the label names the picked day; leads to Booked); back
+  returns to Pick a day.
+- **States:** real; waiting ("Borrowing for Saturday…", the button is off until the answer);
+  refused ("This day was just taken. Pick another one", with "Pick another day", which leads to
+  Pick a day); error ("No connection. Nothing is borrowed yet", with "Try again", which sends
+  the same day from this screen).
+- **While saving or paying:** waiting for the answer: the waiting state; refused: the refused
+  state; left and came back before the answer: Booked when it went through, otherwise the
+  waiting state until the answer; pressed a second time: the button is off while waiting, so one
+  borrow.
+- **Key strings:** "Borrow for Saturday", "Borrowing for Saturday…", "This day was just taken.
+  Pick another one", "Pick another day", "No connection. Nothing is borrowed yet", "Try again",
+  "Pick up at 12 Elm Street, Saturday 10:00", "Give back by
   Sunday 20:00"
 
 ### Booked
 
 - **Question it answers:** "Is it done, and where do I go?"
 - **The one thing:** pickup address and time, first on the screen.
-- **Main action:** "Add to calendar" (so Maya remembers Saturday).
+- **Decision it serves:** when to leave home and where to go; without it she has to ask Leo. The
+  give-back line: when to plan the return; without it she keeps the drill too long.
+- **Main action:** "Add to calendar" (so Maya remembers Saturday; opens the phone's calendar).
 - **States:** real; Leo cancels ("Leo can't lend the drill on Saturday", with "See other drills
-  nearby").
+  nearby", which leads to Search results for drills).
 - **Key strings:** "Pick up at 12 Elm Street, Saturday 10:00", "You're borrowing Leo's drill",
   "Give back by Sunday 20:00", "Add to calendar"
 
@@ -113,6 +138,7 @@ Plain, friendly, neighbour to neighbour. Say "borrow", "pick up", "give back". N
 | Pickup: 12 Elm Street, Saturday 10:00 | Confirm, Booked | Leo's listing | Example |
 | Busy until 24 January; booking horizon two weeks | Tool, Pick a day | fictional calendar | Example |
 | Saturday 17 January, 10:00 | Pick a day, Confirm, Booked | fictional calendar | Example |
+| Free this week: Saturday 17 and Sunday 18 January | Tool, Pick a day | fictional calendar | Example |
 | Give back Sunday 18 January, 20:00 | Confirm, Booked | fictional calendar | Example |
 
 ## Decisions
