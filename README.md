@@ -25,16 +25,19 @@ exists.
 
 | Skill | Takes | Returns | Stops for you |
 | --- | --- | --- | --- |
-| `/design-sigma:define-task` | An idea and whatever is already known | `brief.md`: audience, outcome, non-goals, constraints (with the Figma file to draw in), journey, screens with their states and key strings, data, decisions, acceptance criteria | Waves of at most three decisions; approval of the brief |
+| `/design-sigma:define-task` | An idea and whatever is already known. It first checks that the request names a problem with evidence, a person, a decision and an outcome with a measure, and asks for what is missing before it writes anything | `brief.md`: why, audience, outcome, non-goals, constraints (with the Figma file to draw in), journey, screens with their states and key strings, data, decisions, acceptance criteria | Waves of at most three decisions; approval of the brief |
 | `/design-sigma:review journey` or `/design-sigma:review prototype` | The brief, or the prototype's evidence and your Figma comments | `review.md`: merged findings, each with evidence, the lenses that raised it, and a behavior, visual or copy tag | Your answer on each finding (a short form such as "accept all but 4 and 12" counts); explicit approval of the prototype |
 | `/design-sigma:visual-language` | The approved brief | Two or three directions on one sample screen, then foundations and core components on a `Design system` page; `visual-language.md`. Run where a design system already exists, it records that one and does not stop | Choosing a direction; approving the look |
-| `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; `evidence/` (a PNG per frame, `text.json` with every frame's text, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
+| `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; every action the brief names wired or listed with the reason; `evidence/` (a PNG per frame, `text.json` with every frame's text, `clicks.json` with every click and where it leads, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
 | `/design-sigma:edit-copy` | A brief, a prototype's text, accepted copy findings, or any list of strings | A table of rewrites, each with its reason, with generic AI phrasing removed; `copy-edits.md` | Approving changes to key strings |
 | `/design-sigma:ask` | Your situation | Which skill to type next and why: the main flow, its branches, and what to do when something changes midway | Nothing: it only answers |
 
 For an existing Figma file, [`/design-sigma:audit-figma`](skills/audit-figma/SKILL.md)
 is a standalone audit for design system bindings, render behavior, and handoff metadata. It
 produces a designer decision list and can apply reviewed deterministic repairs to an approved copy.
+
+Every skill except `ask` starts with an entry gate. When its input is missing or not ready it does no work and
+answers `Not ready, because:` with what is missing and the command that fixes it.
 
 The usual order is `define-task`, `review journey`, `visual-language` (skipped when a design
 system exists), `make-prototype` and `review prototype`: the journey is fixed before a system is
@@ -135,7 +138,7 @@ different model family. The exact model names matter less.
 
 ## Status
 
-Version 0.1.3 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
+Version 0.1.4 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
 `review journey`, `visual-language` on an existing design system, `make-prototype` with clickable
 frames, `review prototype` and the fix mode. Both briefs were approved; the first prototype was
 approved after its fixes.
@@ -144,13 +147,18 @@ approved after its fixes.
   screen?" question catching scope wishes before drawing; reviewers given the sources (noise fell
   from about 70% of findings to 16 to 24%); clicks set through Figma MCP; local components when
   the design-system page belongs to someone else.
-- Added in 0.1.3 from a Dashboard port and a mobile redesign that used a similar process: the
+- Added in 0.1.3 from a dashboard port and a mobile redesign that used a similar process: the
   brief pins its reference and scope, reviewers check that actions, forms, saves and payments
-  really continue, and a walk says whether it viewed static frames or verified behavior. These
-  rules went through one `review` round on the example brief and on four recorded cases, with
-  Claude reviewers and one Codex reviewer, and the contradictions it found were fixed. The round's
-  files are not in this repository, and no real slice has run through the new checks yet.
-- Not yet tried on real work: `audit-figma` on a writable Figma copy, `visual-language` building a system from scratch, `ask`, `edit-copy` on its
+  really continue, and a walk says whether it viewed static frames or verified behavior.
+- Checked in 0.1.4 on the example product, from the first request to a reviewed prototype:
+  `define-task` refused a request with no problem, person, decision or outcome and accepted it
+  once they were given; three passes of `review journey` over the example brief; `visual-language`
+  and `make-prototype` drew 34 frames in a new Figma file with a click map of 64 rows; `review
+  prototype` ran five lenses and a Codex reviewer over that evidence. What the run showed is
+  fixed in the skills. Its limits: no owner took part (the look and the prototype are not
+  approved), the prototype's own findings were not fixed in Figma, the prototype links were not
+  opened in a browser, and the run's files are not in this repository.
+- Not yet tried on real work: `audit-figma` on a writable Figma copy, `visual-language` building a system from scratch (tried only on the example product), `ask`, `edit-copy` on its
   own, and the reference search in `shared/references.md`.
 
 ## Safety

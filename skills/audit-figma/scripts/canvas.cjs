@@ -4,13 +4,16 @@ async function run(figma, input) {
   if (!Array.isArray(rootIds) || !rootIds.length || rootIds.some(id => typeof id !== 'string')) {
     throw new Error('Supply explicit page or scene node IDs.');
   }
-  const frozenKey = 'frozenOriginalKey';
+  const frozenKeys = input.copy?.frozenKeys ?? [];
+  const isKey = key => typeof key === 'string' && /^[A-Za-z0-9]+$/.test(key);
   const activeKey = figma.fileKey ?? null;
 
   function assertCopy() {
     const { copy } = input;
-    if (!copy?.approved || copy.sourceKey === copy.targetKey || activeKey !== copy.targetKey ||
-        !activeKey || activeKey === frozenKey || figma.fileKey !== activeKey ||
+    if (!copy?.approved || !Array.isArray(frozenKeys) ||
+        ![copy.sourceKey, copy.targetKey, ...frozenKeys].every(isKey) ||
+        copy.sourceKey === copy.targetKey || activeKey !== copy.targetKey ||
+        !activeKey || frozenKeys.includes(activeKey) || figma.fileKey !== activeKey ||
         !copy.sourceKey || copy.receipt?.sourceKey !== copy.sourceKey ||
         copy.receipt?.targetKey !== copy.targetKey || !copy.receipt?.reference ||
         !['official-duplicate', 'official-branch'].includes(copy.mechanism)) {

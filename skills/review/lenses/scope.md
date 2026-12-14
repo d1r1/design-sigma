@@ -17,3 +17,5 @@ You check that the work does what the brief promised, and only that.
   it is removed? A block is a group of content the screen entry names beyond its one thing and its
   main action (a list, a card, a note, a field), not a single heading or button label. Quote the
   "Decision it serves" line, or the block that has none.
+- C8. Does the brief's "Why" name the problem with its evidence, or mark it **assumption**, and a
+  measure someone could check?

@@ -12,6 +12,13 @@ path each. Reviewers read them with the brief. Or "None".>
 <One screen the owner reads in a minute: what will be drawn and for whom, the decisions with their
 defaults, what is left out.>
 
+## Why
+
+- Problem and evidence: <what goes wrong today, and how we know: a quote, a record, a number, an
+  observed workaround; or **assumption** on the owner's word>
+- Measure: <how anyone will tell that it helped; the baseline when known>
+- Appetite: <how much work this is worth>
+
 ## Audience and moment
 
 <One person: who they are, their device, where they come from, what they want right now, what they

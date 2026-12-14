@@ -9,7 +9,8 @@ argument-hint: "[your situation]"
 
 You don't remember every skill, so ask. Describe where you are; the answer is the next command to
 type and why. Every skill ends by naming the next one, so after the first step you mostly follow
-along.
+along. Each of the other skills starts with an entry gate: when its input is missing it does no
+work, says "Not ready, because:" with what is missing, and names the command that fixes it.
 
 ## The main flow: idea → approved prototype
 
@@ -25,7 +26,7 @@ along.
      one, then foundations and core components on a `Design system` page.
    - **Yes** → skip it, or run it once to record the existing system for the next steps.
 4. **`/design-sigma:make-prototype`** draws the approved brief as one clickable Figma page, with
-   screenshots, the text of every frame and script checks as evidence.
+   screenshots, the text of every frame, the click map and script checks as evidence.
 5. **`/design-sigma:review prototype`** checks the drawing. Walk the prototype and leave Figma
    comments while the reviewers work. Accepted fixes go back to `make-prototype`; behaviour
    changes go back to `define-task` first. Two rounds at most.

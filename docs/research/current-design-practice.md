@@ -2,7 +2,7 @@
 
 ## Question
 
-Which practices should Design Sigma borrow for the path from product idea to shipped UI, where do they break down, and what evidence should travel from Figma to implementation? Reviewed 2026-12-11 for the task.
+Which practices should Design Sigma borrow for the path from product idea to shipped UI, where do they break down, and what evidence should travel from Figma to implementation? Reviewed 2026-12-11.
 
 ## Answer
 
@@ -58,4 +58,4 @@ The principles below summarize first-party accounts. Verdicts and limits are Des
 
 ## Gaps
 
-These sources establish how practitioners define and use the methods, with bounded observations from their teams. They do not establish a universal causal ranking, and the methods' trade-offs still depend on team access and uncertainty. No stage or gate is implemented by this review. Local campaign and oracle evidence stays in the [calibration notes](../audit-figma-calibration.md).
+These sources establish how practitioners define and use the methods, with bounded observations from their teams. They do not establish a universal causal ranking, and the methods' trade-offs still depend on team access and uncertainty. No stage or gate is implemented by this review.

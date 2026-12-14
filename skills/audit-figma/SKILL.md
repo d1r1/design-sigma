@@ -5,7 +5,7 @@ description: Use when asked to audit existing Figma frames or components for des
 
 # Audit Figma
 
-Use this for Figma-to-Figma cleanup. Default to audit. Keep captures, policy, decisions, and render comparisons in the task's evidence folder.
+Use this for Figma-to-Figma cleanup. Entry gate: without a Figma file key and a page or node scope, or when repairs are asked for and no approved copy is named, stop and reply `Not ready, because:` with each missing item and `Next:` with what to supply. Default to audit. Keep captures, policy, decisions, and render comparisons in the task's evidence folder.
 
 1. **Establish the scope.** Record the source file key, frozen files, page or node IDs, asset and component authorities, and accepted exceptions. Read [capture and report](references/workflow.md#capture-and-report). Create an official Figma session and load the official `figma-use` skill before each `use_figma` call. On a frozen original use the dedicated read tools only. For an existing frozen export follow the [metadata and coverage contract](references/frozen-export.md). Use the read-only evidence available and report gaps as unverified.
 2. **Audit.** Run the read-only capture on the working file, then run the local audit with the verified policy. Deliver node links, facts, specific decisions for the designer, and any eligible fix rows. Explicitly report missing sources, fields and coverage. Repeat on an explicit node batch if the connector truncates a response.

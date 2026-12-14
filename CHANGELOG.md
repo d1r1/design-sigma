@@ -1,8 +1,32 @@
 # Release notes
 
+## 0.1.4
+
+- **Entry gates.** Every skill except `ask` starts by checking its input. When something is missing it does no
+  work and answers `Not ready, because:` with each missing item and the command that fixes it.
+- **`define-task` asks why first.** A request must name a problem with evidence, a person and
+  their moment, the decision made on the screens, and an outcome with a measure. Until it does,
+  no brief is written: the skill asks for what is missing, at most three questions at a time.
+  The brief has a new "Why" section, and the `scope` lens checks it (C8).
+- **`make-prototype` wires every action the brief names** or lists it with the reason, the actions inside states included,
+  and saves the click map as `evidence/clicks.json`. An action that leaves the product is listed
+  under "Handoffs". The `states-consistency` lens reads that file: S7 now checks that a click
+  leads to the frame the brief names.
+- **`audit-figma`** no longer carries a built-in file key. The files that must never be written
+  come from the run's own input (`copy.sourceKey`, `copy.frozenKeys`).
+- **`make-prototype` after a full run on the example.** A state that waits gets a timed
+  transition and no back click. Actions that cannot be a click go under "Not wired", frames no
+  click reaches go under "Opened directly", and the `states-consistency` lens reads both. One
+  flow per way into the journey. A condition on every state of a screen is drawn on its journey
+  states only.
+- **The example brief** is rewritten against the kit's own lenses: loading and error states on every screen that loads, cancelling a borrow, the way back to a borrowed tool. Each lens left one finding
+  in the last pass; those are fixed and not checked again.
+- **Research.** `docs/research/figma-storybook-prior-art.md` reviews existing tools for moving a
+  design system between Figma and a Storybook library.
+
 ## 0.1.3
 
-Feedback from the Public Dashboard port and from a mobile redesign that followed a similar
+Feedback from a dashboard port and from a mobile redesign that followed a similar
 process. No new skill or tool for it: the changes are in `define-task`, `review` and its lenses.
 
 - **Before design (`define-task`, brief form, `scope` lens C6 and C7).** The brief names the
@@ -15,10 +39,9 @@ process. No new skill or tool for it: the changes are in `define-task`, `review`
   waiting for the answer, on refusal, after leaving and coming back, and on a second press. A
   walk is labelled "static frames viewed" or "behavior verified", and passes only with an
   observable result.
-- **From the task.** `audit-figma`, a standalone audit of an existing Figma file with reviewed
+- **Also new.** `audit-figma`, a standalone audit of an existing Figma file with reviewed
   repairs on an approved copy, its calibration check and tests; first-viewport and completed-walk
   evidence in `user-walk`; an optional use-case form in the brief.
 - The example brief carries the new fields. `.DS_Store` is ignored.
 
-Not in this release: the transfer between Figma and Storybook (the task). See
-[the handoff](docs/the task-runner-handoff.md).
+Not in this release: the transfer between Figma and Storybook.
