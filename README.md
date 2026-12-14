@@ -35,6 +35,7 @@ exists.
 For an existing Figma file, [`/design-sigma:audit-figma`](skills/audit-figma/SKILL.md)
 is a standalone audit for design system bindings, render behavior, and handoff metadata. It
 produces a designer decision list and can apply reviewed deterministic repairs to an approved copy.
+For now it covers a handful of nodes per run, not a whole page: see Status.
 
 Every skill except `ask` starts with an entry gate. When its input is missing or not ready it does no work and
 answers `Not ready, because:` with what is missing and the command that fixes it.
@@ -138,7 +139,7 @@ different model family. The exact model names matter less.
 
 ## Status
 
-Version 0.1.4 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
+Version 0.1.5 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
 `review journey`, `visual-language` on an existing design system, `make-prototype` with clickable
 frames, `review prototype` and the fix mode. Both briefs were approved; the first prototype was
 approved after its fixes.
@@ -158,7 +159,12 @@ approved after its fixes.
   fixed in the skills. Its limits: no owner took part (the look and the prototype are not
   approved), the prototype's own findings were not fixed in Figma, the prototype links were not
   opened in a browser, and the run's files are not in this repository.
-- Not yet tried on real work: `audit-figma` on a writable Figma copy, `visual-language` building a system from scratch (tried only on the example product), `ask`, `edit-copy` on its
+- `audit-figma` was tried on a copy of a real product file with about 4,100 nodes on its
+  design-system page. One capture call holds about 15 nodes (the Figma MCP returns at most 64,000
+  bytes), so the skill audits a named handful of nodes, not a page. The capture and the local
+  audit of one focused button variant worked: it reported the focus ring drawn 4 px outside the
+  component and the unverified font version. Repairs on a copy were not run.
+- Not yet tried on real work: `visual-language` building a system from scratch (tried only on the example product), `ask`, `edit-copy` on its
   own, and the reference search in `shared/references.md`.
 
 ## Safety
