@@ -1,6 +1,6 @@
 # Design Sigma
 
-Six skills for Claude Code that take a rough product idea to a clickable Figma prototype the owner
+Six skills and one standalone Figma audit for Claude Code that take a rough product idea to a clickable Figma prototype the owner
 has approved. Before anything is drawn, independent reviewers check the journey. The prototype
 counts as ready only when the owner says so.
 
@@ -31,6 +31,10 @@ exists.
 | `/design-sigma:make-prototype` | The approved brief and the visual language | One Figma page with every screen and state, clicks wired; `evidence/` (a PNG per frame, `text.json` with every frame's text, one file of script checks); `prototype.md` | One message with the questions the brief cannot answer, if any |
 | `/design-sigma:edit-copy` | A brief, a prototype's text, accepted copy findings, or any list of strings | A table of rewrites, each with its reason, with generic AI phrasing removed; `copy-edits.md` | Approving changes to key strings |
 | `/design-sigma:ask` | Your situation | Which skill to type next and why: the main flow, its branches, and what to do when something changes midway | Nothing: it only answers |
+
+For an existing Figma file, [`/design-sigma:audit-figma`](skills/audit-figma/SKILL.md)
+is a standalone audit for design system bindings, render behavior, and handoff metadata. It
+produces a designer decision list and can apply reviewed deterministic repairs to an approved copy.
 
 The usual order is `define-task`, `review journey`, `visual-language` (skipped when a design
 system exists), `make-prototype` and `review prototype`: the journey is fixed before a system is
@@ -131,7 +135,7 @@ different model family. The exact model names matter less.
 
 ## Status
 
-Version 0.1.2. Two trials on a real product dashboard, each about one hour, ran `define-task`,
+Version 0.1.3 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
 `review journey`, `visual-language` on an existing design system, `make-prototype` with clickable
 frames, `review prototype` and the fix mode. Both briefs were approved; the first prototype was
 approved after its fixes.
@@ -140,11 +144,18 @@ approved after its fixes.
   screen?" question catching scope wishes before drawing; reviewers given the sources (noise fell
   from about 70% of findings to 16 to 24%); clicks set through Figma MCP; local components when
   the design-system page belongs to someone else.
-- Not yet tried on real work: `visual-language` building a system from scratch, `ask`, `edit-copy` on its
+- Added in 0.1.3 from a Dashboard port and a mobile redesign that used a similar process: the
+  brief pins its reference and scope, reviewers check that actions, forms, saves and payments
+  really continue, and a walk says whether it viewed static frames or verified behavior. These
+  rules went through one `review` round on the example brief and on four recorded cases, with
+  Claude reviewers and one Codex reviewer, and the contradictions it found were fixed. The round's
+  files are not in this repository, and no real slice has run through the new checks yet.
+- Not yet tried on real work: `audit-figma` on a writable Figma copy, `visual-language` building a system from scratch, `ask`, `edit-copy` on its
   own, and the reference search in `shared/references.md`.
 
 ## Safety
 
 The kit writes only to the Figma file the brief names (it asks when the brief names none), only on
 pages it creates and on the design-system page, and it never changes sharing or members. It reads Mobbin and never writes to your account.
-Reviewers have read-only file tools.
+Reviewers have read-only file tools. `audit-figma` is the exception: it has no brief, reads a
+frozen original with read-only tools, and repairs existing nodes only on a copy you approved.

@@ -28,7 +28,8 @@ Write each fact you will use into the brief with its source.
 
 When approved documents already describe the slice (a spec, screen cards, a decision log), list
 them under Sources and cite them instead of restating them: per screen, the brief then carries
-the summary lines, the states and the key strings; the Decisions table points to their decisions
+the summary lines, "Decision it serves", the states with their actions, the Form and "While
+saving or paying" lines when they apply, and the key strings; the Decisions table points to their decisions
 and holds only new ones.
 
 Done when every section of the form has the facts you could find, with sources, and the open
@@ -41,9 +42,13 @@ Ask only what the owner alone can decide, or an ambiguity that would change the 
 1. **Audience first**: one concrete person, their device, where they come from, what they want at
    this moment. A late change of audience redraws everything.
 2. Desired outcome, then non-goals.
-3. Constraints and resources: platform, widths, existing design system, the Figma file to draw
-   in, data available, deadline.
-4. References, when the owner has some in mind.
+3. Constraints and resources: platform, existing design system, the Figma file to draw in, data
+   available, deadline. Also the screens and widths this slice may add or change, and the ones
+   it must leave alone.
+4. The reference of record, when the slice restyles, ports or extends something that exists:
+   which source is current (the live product, a build, a Figma file) and its version or date. A
+   reference that is months old gives the whole slice the wrong style. Then other references,
+   when the owner has some in mind.
 
 A wave holds at most three questions, one per decision. Each question says what is being decided,
 your recommendation with its reason, and the practical trade-off of the alternative. An
@@ -65,12 +70,27 @@ Fill the form section by section. Hold these while writing:
   designer and comes back as proposals.
 - Every number, date and name a screen shows comes from the Data section, one value per quantity
   across all screens; a value that cannot be real is marked **Example**.
+- Every screen, and every block on it beyond its one thing and its main action (a list, a card,
+  a note, a field), answers one question: which decision of this person gets worse if it is removed? The answer goes on the
+  screen's "Decision it serves" line. A screen or block without an answer moves to "Cut on
+  purpose" or to Non-goals.
+- Every enabled action names the screen or state it leads to, the actions inside states too. A
+  screen with a form fills the Form line: its required fields with their bounds, when the form's
+  send action becomes available, and what is sent. Its states say what the person sees after sending,
+  on success and on refusal, with where to go next.
+- A screen with an action that saves or pays fills "While saving or paying": what the person sees
+  while the answer is awaited, after a refusal, after leaving and coming back before the answer,
+  and on a second press. These are moments of one action, not states to draw one by one: a
+  moment that needs its own frame is also listed under States, and only strings of States go
+  under Key strings.
+- When the owner has an agreed use case, write it as lines under the Journey table, as the form
+  says.
 - Each acceptance criterion names what a person sees and where, so two reviewers read it the same
   way.
 - The Summary names every decision marked **assumption**.
 
-Done when every section is filled or says "None", and every screen in the journey has states and
-key strings.
+Done when every section is filled or says "None", and every screen in the journey has its decision,
+states with the destination of each action, and key strings.
 
 ## 4. Owner approval
 
