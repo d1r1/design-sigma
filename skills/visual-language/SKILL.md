@@ -11,11 +11,11 @@ You give the product one approved look before any journey is drawn, so screens a
 a system instead of values invented per screen. Visual only: colour, type, spacing, shape and core
 components. Logo and brand identity belong to other work.
 
-Slice: `$ARGUMENTS`: a name under `design/`, or the path of the slice folder; without it, the
-only folder under `design/`, or ask which. Input: the
-approved brief `design/<slug>/brief.md`. When it is missing or its header says "not yet", stop and
-point to `/design-sigma:define-task`. Output: a design-system page in the Figma file and
-`design/<slug>/visual-language.md`.
+Slice: `$ARGUMENTS`: a name under `design/`, or the path of the slice folder; without it, the only
+folder under `design/`, or ask which. Input: the approved brief `design/<slug>/brief.md`. Entry
+gate: when it is missing or its header says "not yet", stop in the entry-gate form of
+`preflight.md` and point to `/design-sigma:define-task`. Output: a design-system page in the Figma
+file and `design/<slug>/visual-language.md`.
 
 The shared files are `${CLAUDE_PLUGIN_ROOT}/shared/preflight.md` and
 `${CLAUDE_PLUGIN_ROOT}/shared/figma-rules.md`.
@@ -40,9 +40,10 @@ Read `figma-rules.md`, then run checks P1 to P4 of `preflight.md`.
 ## 3. Directions
 
 Find references for the brief's audience and its most important screen as
-`${CLAUDE_PLUGIN_ROOT}/shared/references.md` says. Pick six to nine screens that fit the audience and the moment. Group them into two
-or three **directions**, each one line of idea plus what it takes from which reference: a pattern,
-a density, a type contrast (structure, not a product's look).
+`${CLAUDE_PLUGIN_ROOT}/shared/references.md` says. Pick six to nine screens that fit the audience
+and the moment. Group them into two or three **directions**, each one line of idea plus what it
+takes from which reference: a pattern, a density, a type contrast (structure, not a product's
+look).
 
 Draw the brief's most important screen once per direction, at the main width, with the brief's key
 strings, side by side on a page `Visual language: directions`. Show the owner, with one line per

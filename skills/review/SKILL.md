@@ -22,10 +22,11 @@ number of earlier rounds of this target.
 
 ## 1. Gather the input
 
-Run the preflight checks (`${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`), then copy the files into
+Check the entry gate by the table below, then run the preflight checks
+(`${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`), then copy the files into
 `<round folder>/input/`:
 
-| Target | Preflight | Files | When one is missing, stop and point to |
+| Target | Preflight | Files | Entry gate: when one is missing, stop in the entry-gate form and point to |
 | --- | --- | --- | --- |
 | `journey` | P5 | `brief.md`; from each document under its Sources, only the sections the brief cites (the whole document when it cites no section); `visual-language.md` when it exists | `/design-sigma:define-task` |
 | `prototype` | P1, P5 | the same, plus `prototype.md` and the `evidence/` folder | `/design-sigma:make-prototype` |

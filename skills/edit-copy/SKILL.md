@@ -13,8 +13,9 @@ wins over them.
 
 Input (`$ARGUMENTS`, or the conversation), any of: a slice's brief (`design/<slug>/brief.md`), the
 `evidence/text.json` of its prototype, the copy findings the owner accepted in its latest
-`review.md`, or a plain list of strings. Without a brief, ask the owner for the audience and three
-lines of voice first.
+`review.md`, or a plain list of strings. Entry gate (`${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`,
+Entry gate): with no strings at all, or with strings and neither a brief nor the owner's answer on
+the audience and three lines of voice, stop in the entry-gate form and ask for what is missing.
 
 ## 1. Collect
 

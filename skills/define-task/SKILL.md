@@ -18,7 +18,38 @@ Work in `design/<slug>/` of the current project, where `<slug>` is a short kebab
 slice, or in the folder the owner names. Say the folder in your last message: every later skill
 takes it as its slice argument. The brief is `brief.md` there, written from
 `${CLAUDE_SKILL_DIR}/brief-form.md`. When that brief already exists and is approved, go to
-"Revise".
+"Revise"; an approved brief has passed the gate of step 0.
+
+## 0. Gate: why this must exist
+
+Before anything else, check that the owner's input and the documents it points to name all four:
+
+1. **The problem, with evidence**: what goes wrong today and how you know (a quote, a support
+   record, a number, an observed workaround).
+2. **The person and the moment**: who meets the problem, and when.
+3. **The decision**: what this person decides or does on the screens asked for.
+4. **The outcome, with a measure**: what is different for them afterwards, and how anyone will
+   tell that it helped.
+
+When any is missing, write no brief, create no folder and plan no screen. Reply in the entry-gate
+form of `${CLAUDE_PLUGIN_ROOT}/shared/preflight.md`, one line per missing item, with `Next:`
+saying that the questions below make it ready. Then grill in the same message: one question per
+missing item, at most three at a time in the order above, each with what a good answer looks like
+and one example taken from another kind of product, so it shows the shape of an answer and
+suggests none. What does not fit goes into the next wave. Take the answers in the owner's words.
+An owner who has no evidence may say so: record the problem as **assumption** on their explicit
+word that the work goes on without it; never supply the evidence, the person or the measure
+yourself.
+
+Once the four are named, ask yourself whether the decision needs a screen at all. When a default,
+a notification or a fix to an existing flow would serve it, say so and ask whether to stop here.
+
+The appetite (how much work this is worth) and the non-goals are asked in step 2; unanswered,
+they take your default, marked **assumption**.
+
+Done when all four are answered in the owner's words or found in a document with its source. The
+problem and the measure go into the brief's "Why", the person into "Audience and moment", the
+outcome into "Outcome", and the decision into each screen's "Decision it serves".
 
 ## 1. Read what is known
 
@@ -27,9 +58,9 @@ Read the owner's input, every file or link it points to, and the project's own p
 Write each fact you will use into the brief with its source.
 
 When approved documents already describe the slice (a spec, screen cards, a decision log), list
-them under Sources and cite them instead of restating them: per screen, the brief then carries
-the summary lines, "Decision it serves", the states with their actions, the Form and "While
-saving or paying" lines when they apply, and the key strings; the Decisions table points to their decisions
+them under Sources and cite them instead of restating them: per screen, the brief then carries the
+summary lines, "Decision it serves", the states with their actions, the Form and "While saving or
+paying" lines when they apply, and the key strings; the Decisions table points to their decisions
 and holds only new ones.
 
 Done when every section of the form has the facts you could find, with sources, and the open
@@ -41,7 +72,7 @@ Ask only what the owner alone can decide, or an ambiguity that would change the 
 
 1. **Audience first**: one concrete person, their device, where they come from, what they want at
    this moment. A late change of audience redraws everything.
-2. Desired outcome, then non-goals.
+2. Desired outcome, then non-goals and the appetite.
 3. Constraints and resources: platform, existing design system, the Figma file to draw in, data
    available, deadline. Also the screens and widths this slice may add or change, and the ones
    it must leave alone.
@@ -70,19 +101,19 @@ Fill the form section by section. Hold these while writing:
   designer and comes back as proposals.
 - Every number, date and name a screen shows comes from the Data section, one value per quantity
   across all screens; a value that cannot be real is marked **Example**.
-- Every screen, and every block on it beyond its one thing and its main action (a list, a card,
-  a note, a field), answers one question: which decision of this person gets worse if it is removed? The answer goes on the
-  screen's "Decision it serves" line. A screen or block without an answer moves to "Cut on
-  purpose" or to Non-goals.
+- Every screen, and every block on it beyond its one thing and its main action (a list, a card, a
+  note, a field), answers one question: which decision of this person gets worse if it is removed?
+  The answer goes on the screen's "Decision it serves" line. A screen or block without an answer
+  moves to "Cut on purpose" or to Non-goals.
 - Every enabled action names the screen or state it leads to, the actions inside states too. A
   screen with a form fills the Form line: its required fields with their bounds, when the form's
-  send action becomes available, and what is sent. Its states say what the person sees after sending,
-  on success and on refusal, with where to go next.
+  send action becomes available, and what is sent. Its states say what the person sees after
+  sending, on success and on refusal, with where to go next.
 - A screen with an action that saves or pays fills "While saving or paying": what the person sees
   while the answer is awaited, after a refusal, after leaving and coming back before the answer,
-  and on a second press. These are moments of one action, not states to draw one by one: a
-  moment that needs its own frame is also listed under States, and only strings of States go
-  under Key strings.
+  and on a second press. These are moments of one action, not states to draw one by one: a moment
+  that needs its own frame is also listed under States, and only strings of States go under Key
+  strings.
 - When the owner has an agreed use case, write it as lines under the Journey table, as the form
   says.
 - Each acceptance criterion names what a person sees and where, so two reviewers read it the same
@@ -107,9 +138,9 @@ question once the accepted findings are in the brief.
 ## Revise
 
 When `design/<slug>/reviews/` holds behavior or copy findings the owner accepted and the brief
-does not yet reflect, apply them (a copy finding by its accepted rewrite): change the brief, raise its version, list each change under Decisions
-with the finding's number, and set the header to "not yet". Show the owner the changes only, then
-record their approval as in step 4.
+does not yet reflect, apply them (a copy finding by its accepted rewrite): change the brief, raise
+its version, list each change under Decisions with the finding's number, and set the header to
+"not yet". Show the owner the changes only, then record their approval as in step 4.
 
 Done when the owner approves the new version. Next: `/design-sigma:review journey <slug>` when the
 owner wants the changed journey checked again; otherwise `/design-sigma:visual-language <slug>`

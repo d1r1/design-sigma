@@ -138,7 +138,9 @@ test('capture reads actual scope, style target and text segments without calling
 
 test('apply refuses original, missing live key, missing receipt, unapproved copy and mismatched target', async () => {
   const { figma, writes } = mock();
-  for (const [key, changes] of [[frozen, { sourceKey: 'other', targetKey: frozen }],
+  for (const [key, changes] of [[frozen, { sourceKey: 'other', targetKey: frozen, frozenKeys: [frozen] }],
+    ['copy', { frozenKeys: ['copy'] }],
+    ['copy', { frozenKeys: 'copy' }], ['copy', { sourceKey: 'https://figma.com/design/copy' }],
     [undefined, {}], ['wrong', {}], ['copy', { receipt: null }], ['copy', { approved: false }],
     ['copy', { receipt: { ...copy.receipt, sourceKey: 'other' } }]]) {
     figma.fileKey = key;
