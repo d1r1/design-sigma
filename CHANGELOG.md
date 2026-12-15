@@ -1,5 +1,19 @@
 # Release notes
 
+## 0.1.6
+
+- **`audit-figma` audits a whole page.** `emit` accepts `{"action":"audit"}`: the audit runs
+  inside Figma and returns totals per check for the whole scope plus as many finding rows as fit
+  one return, with `offset` for the next part and `checks` to return only the named checks. On a
+  real file one call covered a page of 4,379 nodes. The raw capture stays for the repair path
+  and still holds about 15 nodes per call.
+- **`audit-figma`: quieter rules after the first real run.** A fixed size inside auto layout is
+  reported only where the policy states a layout expectation for that node. Icons are judged only
+  against approved component keys; without keys the report has one `icon-keys-unverified` row
+  with the icon count. Paint outside a node is reported from 1 px, so sub-pixel stroke bleed is
+  not a finding. In the in-Figma report, rows that differ only by node and position collapse
+  into one row with `count` and `nodeIds`.
+
 ## 0.1.5
 
 - **`audit-figma`: a stated limit.** A first run on a real file showed that one capture call

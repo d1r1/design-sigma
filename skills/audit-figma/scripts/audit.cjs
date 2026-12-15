@@ -72,6 +72,7 @@ function audit(snapshot, policy = {}) {
   const candidates = [];
   const reviewed = new Set();
   const fonts = new Map();
+  let unkeyedIcons = 0;
   function resolvedVariable(id, visited = new Set()) {
     const variable = snapshot.variables?.[id];
     if (!variable || visited.has(id)) return false;
@@ -216,8 +217,9 @@ function audit(snapshot, policy = {}) {
     const iconCandidate = expected.iconKeys || iconPattern?.test(node.name);
     if (iconCandidate && (node.type !== 'INSTANCE' || node.component?.key || complete('properties')) && !(node.type === 'INSTANCE' && node.component?.remote === true &&
         iconKeys?.includes(node.component.key))) {
-      emit('library-icon', { type: node.type, component: node.component, approvedKeys: iconKeys },
+      if (iconKeys) emit('library-icon', { type: node.type, component: node.component, approvedKeys: iconKeys },
         'Confirm the intended glyph and choose its approved library component and variant.');
+      else unkeyedIcons++;
     }
 
     const box = node.absoluteBoundingBox;
@@ -231,7 +233,7 @@ function audit(snapshot, policy = {}) {
       if (!extra) {
         emit('render-bounds-unavailable', { box, render }, 'Inspect actual paint in a Figma export at a recorded scale.');
       } else {
-        if (Object.keys(extra).length && expected.allowOverflow !== true) {
+        if (Object.values(extra).some(value => value >= 1) && expected.allowOverflow !== true) {
           emit('out-of-bounds-paint', { extra, visibleEffect, visibleStroke },
             'Decide whether this paint needs intentional overflow and verify the export boundary.');
         }
@@ -259,6 +261,7 @@ function audit(snapshot, policy = {}) {
       const signals = [];
       if (parentAuto && node.layoutPositioning === 'ABSOLUTE') signals.push('absolute child');
       if (parentAuto && node.layoutPositioning !== 'ABSOLUTE' &&
+          expected.layout !== undefined &&
           [node.layoutSizingHorizontal, node.layoutSizingVertical].includes('FIXED')) signals.push('fixed size on at least one axis');
       if (complete('descendants') && node.type === 'FRAME' && node.layoutMode === 'NONE' && children.length > 1) signals.push('manual frame with multiple visible children');
       if (complete('descendants') && node.layoutMode && node.layoutMode !== 'NONE' && children.length && !activeChildren.length) signals.push('all visible children are absolute');
@@ -329,6 +332,8 @@ function audit(snapshot, policy = {}) {
     }
   }
 
+  if (unkeyedIcons) global('icon-keys-unverified', { nodes: unkeyedIcons },
+    'Supply the approved icon component keys. Without them no icon can be judged.');
   for (const id of Object.keys(policy.nodes ?? {}).sort(sort)) {
     if (!reviewed.has(id)) global('policy-node-outside-capture', { id }, 'Correct the policy selector or audit scope.');
   }
@@ -353,6 +358,41 @@ function audit(snapshot, policy = {}) {
     fixCandidates: candidates.sort((a, b) => sort(a.nodeId, b.nodeId)) };
 }
 
+// Runs in the sandbox after `audit`: totals for the whole scope, then as many rows as fit one return.
+function page(report, offset, maxBytes, checks) {
+  const all = [...report.designerDecisions.map(row => ({ list: 'designerDecisions', ...row })),
+    ...report.acceptedExceptions.map(row => ({ list: 'acceptedExceptions', ...row })),
+    ...report.fixCandidates.map(row => ({ list: 'fixCandidates', ...row }))];
+  const counts = {};
+  for (const row of all) {
+    const key = row.list === 'fixCandidates' ? 'fix:' + row.kind : row.check;
+    counts[key] = (counts[key] ?? 0) + 1;
+    if (Array.isArray(row.evidence?.nodeIds)) row.evidence = { ...row.evidence, nodeIds: row.evidence.nodeIds.length };
+  }
+  // `counts` always covers the whole scope; `checks` narrows only the rows returned.
+  // Rows that differ only by node and position collapse into one with `count` and up to 50 `nodeIds`. Fix rows stay single.
+  const groups = new Map();
+  for (const row of checks ? all.filter(row => checks.includes(row.check ?? 'fix:' + row.kind)) : all) {
+    const { nodeId, ...rest } = row;
+    const key = row.check ? JSON.stringify(rest, (name, value) => name === 'x' || name === 'y' ? undefined : value) : nodeId + row.kind + row.field;
+    const group = groups.get(key);
+    if (!group) groups.set(key, row.check ? { ...row, count: 1, nodeIds: [nodeId] } : row);
+    else if (group.count++ < 50) group.nodeIds.push(nodeId);
+  }
+  const rows = [...groups.values()];
+  const out = { schema: 1, fileKey: report.fileKey, rootIds: report.rootIds, auditedNodes: report.auditedNodes,
+    coverage: report.coverage, counts, total: rows.length, offset, rows: [],
+    fontInventory: report.fontInventory.map(({ nodeIds, ...font }) => ({ ...font, nodes: nodeIds.length })) };
+  let size = JSON.stringify(out).length;
+  for (let i = offset; i < rows.length; i++) {
+    size += JSON.stringify(rows[i]).length + 1;
+    if (size > maxBytes && out.rows.length) break;
+    out.rows.push(rows[i]);
+  }
+  out.next = offset + out.rows.length < rows.length ? offset + out.rows.length : null;
+  return out;
+}
+
 if (require.main === module) {
   const [command, path, policyPath, applyPolicyPath] = process.argv.slice(2);
   const read = path => JSON.parse(readFileSync(path, 'utf8'));
@@ -370,12 +410,24 @@ if (require.main === module) {
         throw new Error('Apply requires audited fix rows from complete live evidence for this copy and scope.');
       }
     }
-    process.stdout.write('return await (' + canvas.toString() + ')(figma, ' + JSON.stringify(input) + ');\n');
+    if (input.action === 'audit') {
+      // The audit itself runs in the sandbox: a raw capture of a real page does not fit one use_figma return.
+      const body = file => readFileSync(require.resolve(file), 'utf8')
+        .split(/^if \(require\.main === module\)/m)[0].replace(/^.*\b(require\(|module\.exports).*$/gm, '');
+      const { offset = 0, maxBytes = 40000, checks = null, ...capture } = input;
+      if (checks !== null && !(Array.isArray(checks) && checks.every(check => typeof check === 'string'))) {
+        throw new Error('checks must be a list of check names.');
+      }
+      process.stdout.write('const { inspectCoverage } = (() => {' + body('./coverage.cjs') + 'return { inspectCoverage }; })();\n' +
+        body('./audit.cjs') + 'const report = audit(await (' + canvas.toString() + ')(figma, ' +
+        JSON.stringify({ ...capture, action: 'capture' }) + '), ' + JSON.stringify(policyPath ? read(policyPath) : {}) + ');\n' +
+        'return (' + page.toString() + ')(report, ' + Number(offset) + ', ' + Number(maxBytes) + ', ' + JSON.stringify(checks) + ');\n');
+    } else process.stdout.write('return await (' + canvas.toString() + ')(figma, ' + JSON.stringify(input) + ');\n');
   } else if (command === 'audit') {
     process.stdout.write(JSON.stringify(audit(read(path), policyPath ? read(policyPath) : {}), null, 2) + '\n');
   } else {
-    throw new Error('Usage: node audit.cjs emit CAPTURE.json | emit APPLY.json SNAPSHOT.json POLICY.json | audit SNAPSHOT.json [POLICY.json]');
+    throw new Error('Usage: node audit.cjs emit CAPTURE.json | emit AUDIT.json [POLICY.json] | emit APPLY.json SNAPSHOT.json POLICY.json | audit SNAPSHOT.json [POLICY.json]');
   }
 }
 
-module.exports = { audit };
+module.exports = { audit, page };

@@ -330,3 +330,51 @@ test('apply emitter requires matching complete live evidence and re-derives the 
     rmSync(dir, { force: true, recursive: true });
   }
 });
+
+test('in-sandbox audit returns totals and pages rows instead of the raw capture', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'figma-audit-'));
+  try {
+    const input = join(dir, 'audit.json');
+    const cli = join(__dirname, '../scripts/audit.cjs');
+    const AsyncFunction = Object.getPrototypeOf(async function () {}).constructor;
+    const emit = extra => {
+      writeFileSync(input, JSON.stringify({ action: 'audit', rootIds: ['root'], ...extra }));
+      return new AsyncFunction('figma', execFileSync(process.execPath, [cli, 'emit', input], { encoding: 'utf8' }))(mock().figma);
+    };
+    const all = await emit({});
+    assert.equal(all.next, null);
+    assert.equal(all.rows.length, all.total);
+    assert.ok(all.total > 1 && all.auditedNodes > 0 && !('nodes' in all));
+    assert.equal(Object.values(all.counts).reduce((a, b) => a + b, 0), all.total);
+    const first = await emit({ maxBytes: 1 });
+    assert.deepEqual([first.rows.length, first.next], [1, 1]);
+    const second = await emit({ maxBytes: 1, offset: 1 });
+    assert.deepEqual(second.rows[0], all.rows[1]);
+    const check = all.rows[0].check;
+    const only = await emit({ checks: [check] });
+    assert.ok(only.rows.length && only.rows.every(row => row.check === check));
+    assert.deepEqual([only.total, only.counts], [only.rows.length, all.counts]);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('rules stay quiet without a stated expectation, approved icon keys or a full pixel of overflow', () => {
+  const { page } = require('../scripts/audit.cjs');
+  const snapshot = fixture();
+  const row = (id, extra) => ({ ...metadata, id, parentId: 'root', type: 'RECTANGLE', name: 'Bar', ...extra });
+  snapshot.nodes.find(node => node.id === 'root').layoutMode = 'HORIZONTAL';
+  const bleed = { strokes: [paint], absoluteRenderBounds: { x: -0.6, y: 0, width: 31.2, height: 15 } };
+  snapshot.nodes.push(row('fixed', { layoutSizingHorizontal: 'FIXED', layoutPositioning: 'AUTO' }), row('thin', bleed),
+    row('wide-a', { strokes: [paint], absoluteRenderBounds: { x: -2, y: 0, width: 34, height: 15 } }),
+    row('wide-b', { strokes: [paint], absoluteBoundingBox: { ...box, x: 50 }, absoluteRenderBounds: { x: 48, y: 0, width: 34, height: 15 } }));
+  snapshot.nodes.find(node => node.id === 'root').childCount += 4;
+  const report = audit(snapshot, { iconNamePattern: '^Icon -' });
+  const found = (check, id) => report.designerDecisions.filter(item => item.check === check && (!id || item.nodeId === id));
+  assert.equal(found('auto-layout', 'fixed').length, 0);
+  assert.equal(found('out-of-bounds-paint', 'thin').length, 0);
+  assert.equal(found('library-icon').length, 0);
+  assert.deepEqual(found('icon-keys-unverified').map(item => item.evidence), [{ nodes: 1 }]);
+  const wide = page(report, 0, 1e6, ['out-of-bounds-paint']).rows.find(item => item.nodeIds.includes('wide-a'));
+  assert.deepEqual([wide.count, wide.nodeIds], [2, ['wide-a', 'wide-b']]);
+});
