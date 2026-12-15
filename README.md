@@ -35,7 +35,7 @@ exists.
 For an existing Figma file, [`/design-sigma:audit-figma`](skills/audit-figma/SKILL.md)
 is a standalone audit for design system bindings, render behavior, and handoff metadata. It
 produces a designer decision list and can apply reviewed deterministic repairs to an approved copy.
-For now it covers a handful of nodes per run, not a whole page: see Status.
+A whole page is audited in one call; the repair path covers about 15 nodes per call: see Status.
 
 Every skill except `ask` starts with an entry gate. When its input is missing or not ready it does no work and
 answers `Not ready, because:` with what is missing and the command that fixes it.
@@ -139,7 +139,7 @@ different model family. The exact model names matter less.
 
 ## Status
 
-Version 0.1.5 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
+Version 0.1.6 ([release notes](CHANGELOG.md)). Two trials on a real product dashboard, each about one hour, ran `define-task`,
 `review journey`, `visual-language` on an existing design system, `make-prototype` with clickable
 frames, `review prototype` and the fix mode. Both briefs were approved; the first prototype was
 approved after its fixes.
@@ -159,11 +159,15 @@ approved after its fixes.
   fixed in the skills. Its limits: no owner took part (the look and the prototype are not
   approved), the prototype's own findings were not fixed in Figma, the prototype links were not
   opened in a browser, and the run's files are not in this repository.
-- `audit-figma` was tried on a copy of a real product file with about 4,100 nodes on its
-  design-system page. One capture call holds about 15 nodes (the Figma MCP returns at most 64,000
-  bytes), so the skill audits a named handful of nodes, not a page. The capture and the local
-  audit of one focused button variant worked: it reported the focus ring drawn 4 px outside the
-  component and the unverified font version. Repairs on a copy were not run.
+- `audit-figma` was run on a copy of a real product file. The audit runs inside Figma and
+  returns only findings, so one call covered the whole design-system page: 4,379 nodes, complete
+  coverage. The first run gave 2,914 findings, most of them noise, and the rules were made
+  quieter. The second run gave 1,067: 854 are instances with no code mapping supplied, 73 are
+  `auto-layout` rows nobody has read yet, and the other 140 collapse into 72 rows that were read
+  one by one (focus rings drawn outside their component, one unbound button, one property named
+  like a reserved JSX prop). No designer has judged these rows yet. It offered no repairs, and
+  repairs on a copy were not run. The repair path still needs a raw capture, which holds about
+  15 nodes per call.
 - Not yet tried on real work: `visual-language` building a system from scratch (tried only on the example product), `ask`, `edit-copy` on its
   own, and the reference search in `shared/references.md`.
 
